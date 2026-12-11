@@ -45,9 +45,9 @@ button{font-family:inherit;cursor:pointer}
 .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-600)}
 .eyebrow.on-dark{color:var(--gold-300)}
 h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;font-weight:700}
-.section{padding:76px 0}
-.section-head{max-width:640px;margin-bottom:40px}
-.section-head h2{font-size:clamp(1.9rem,5vw,2.9rem);margin:10px 0 12px}
+.section{padding:89px 0}
+.section-head{max-width:640px;margin-bottom:34px}
+.section-head h2{font-size:clamp(1.9rem,4.5vw,2.625rem);margin:10px 0 12px}
 .section-head p{color:var(--neutral-600);font-size:1.06rem}
 .center{text-align:center;margin-left:auto;margin-right:auto}
 
@@ -75,84 +75,59 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
 .mobile-nav a:last-child{border-bottom:0}
 .mobile-nav.open{display:block}
 
-/* ============ Buttons — shimmer (Magic UI shimmer-button, vanilla) ============ */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:1rem;border-radius:999px;padding:14px 26px;border:0;transition:transform .2s,box-shadow .2s;text-align:center;white-space:nowrap}
+/* ============ Buttons — flat, solid, calm (no shine, no glow) ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:1rem;border-radius:999px;padding:14px 26px;border:0;transition:transform .2s,background .2s,box-shadow .2s;text-align:center;white-space:nowrap}
 .btn:active{transform:scale(.97)}
-.btn-shimmer{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--navy-700),var(--navy-600) 55%,var(--navy-700));color:#fff;box-shadow:0 10px 26px rgba(30,58,138,.45)}
-.btn-shimmer::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
-.btn-shimmer:hover{box-shadow:0 14px 34px rgba(30,58,138,.55);transform:translateY(-1px)}
-@keyframes shine{0%,55%{left:-80%}100%{left:160%}}
-.btn-gold{background:linear-gradient(120deg,var(--gold-600),var(--gold-500) 55%,var(--gold-600));color:#fff;box-shadow:0 10px 26px rgba(161,98,7,.4)}
-.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.btn-navy{background:var(--navy-700);color:#fff;box-shadow:0 8px 22px rgba(30,58,138,.35)}
+.btn-navy:hover{background:var(--navy-800);transform:translateY(-1px)}
+.btn-gold{background:var(--gold-500);color:var(--navy-950);box-shadow:0 8px 22px rgba(161,98,7,.3)}
+.btn-gold:hover{background:var(--gold-400);transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
 .btn-ghost:hover{background:rgba(255,255,255,.2)}
 .btn-sm{padding:10px 18px;font-size:.92rem}
 .btn .arr{font-weight:800}
 
-/* ============ Hero ============ */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:var(--navy-950)}
+/* ============ Hero — Lesson 13, pattern 01 Winzy: giant word behind the photo ============ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;overflow:hidden;background:var(--navy-950)}
 .hero-media{position:absolute;inset:0}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,36,.55) 0%,rgba(7,13,36,.42) 42%,rgba(7,13,36,.86) 78%,var(--navy-950) 100%)}
-.hero-aurora{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;background:radial-gradient(circle,rgba(201,162,39,.55),transparent 65%);top:8%;right:-8%;animation:drift 11s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-46px,30px)}}
-.hero-inner{position:relative;z-index:2;padding:132px 0 34px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:end}
-.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:700;color:var(--gold-100)}
-.hero-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--success-500);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.hero h1{color:#fff;font-size:clamp(2.5rem,6.4vw,4.4rem);margin:20px 0 16px;letter-spacing:-.01em}
-.grad-text{background:linear-gradient(92deg,var(--gold-200),var(--gold-500) 40%,var(--gold-300) 65%,var(--gold-500));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 5s ease-in-out infinite alternate}
-@keyframes gradmove{from{background-position:0% 0}to{background-position:100% 0}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,36,.62) 0%,rgba(7,13,36,.30) 34%,rgba(7,13,36,.55) 62%,rgba(7,13,36,.92) 100%)}
+.hero-word{position:absolute;left:0;right:0;top:13%;z-index:1;text-align:center;font-family:var(--font-body);font-weight:800;font-size:clamp(4.2rem,17.5vw,15rem);line-height:.9;letter-spacing:.03em;color:rgba(255,255,255,.20);pointer-events:none;user-select:none}
+.hero-inner{position:relative;z-index:2;margin-top:auto;padding:120px 0 0}
+.hero-bottom{display:grid;grid-template-columns:1.618fr 1fr;gap:34px;align-items:end;padding-bottom:34px}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(7,13,36,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:700;color:var(--gold-100)}
+.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--success-500)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6.2vw,4.25rem);margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--gold-300)}
 .hero p.lede{font-size:clamp(1.05rem,2.4vw,1.28rem);color:var(--navy-100);max-width:520px;margin-bottom:26px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.trust-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.95rem}
+.hero-proof{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.95rem}
 .stars{color:var(--gold-400);letter-spacing:2px;font-size:1.05rem}
-.trust-row b{color:#fff}
-.trust-row .sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
+.hero-proof b{color:#fff}
+.hero-proof .sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
 .avatars{display:flex}
 .avatars i{width:34px;height:34px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:.8rem;color:#fff;margin-left:-9px}
 .avatars i:first-child{margin-left:0}
 .av1{background:#7C4A06}.av2{background:#2A4A96}.av3{background:#15803D}.av4{background:#B45309}
-/* 3D glass card */
-.hero-3d{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--shadow-lg);min-height:340px}
-.hero-3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:none}
-.hero-3d canvas:active{cursor:grabbing}
-.hero-3d .tag{position:absolute;left:16px;top:14px;z-index:3;background:rgba(7,13,36,.72);border:1px solid rgba(255,255,255,.22);color:var(--gold-200);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
-.hero-3d .hint{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(0deg,rgba(7,13,36,.85),transparent);font-size:.88rem;color:var(--navy-100)}
-.hero-3d .hint b{color:#fff}
-.hero-3d .fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--navy-100);z-index:2}
-.hero-3d .fallback .glyph{font-size:2.6rem}
-.scroll-cue{position:relative;z-index:2;display:flex;justify-content:center;padding:22px 0 8px}
+/* Small photo card, bottom-right — Winzy's 01/10 card, adapted: the lobby, 1 of 6 photos */
+.hero-card{display:block;width:100%;max-width:300px;border-radius:var(--radius);overflow:hidden;background:rgba(7,13,36,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);box-shadow:var(--shadow-lg);transition:transform .3s}
+.hero-card:hover{transform:translateY(-4px)}
+.hero-card img{width:100%;height:170px;object-fit:cover}
+.hero-card .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-size:.88rem;font-weight:700;color:var(--gold-100)}
+.hero-card .cap b{color:#fff;font-size:.95rem}
+.scroll-cue{position:relative;z-index:2;display:flex;justify-content:center;padding:8px 0 26px;transition:opacity .25s ease}
 .scroll-cue a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:var(--navy-100);font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 .scroll-cue .chev{width:22px;height:22px;border-right:2px solid var(--gold-400);border-bottom:2px solid var(--gold-400);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
 
-/* ============ Stats — number ticker ============ */
-.stats{background:var(--navy-900);color:#fff;padding:44px 0}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.stat b{display:block;font-family:var(--font-display);font-size:clamp(1.9rem,4.6vw,2.9rem);color:var(--gold-300);line-height:1.1}
-.stat span{font-size:.92rem;color:var(--navy-200);font-weight:600}
-.stats-note{text-align:center;color:var(--navy-300);font-size:.8rem;margin-top:18px}
-
-/* ============ Marquee strip ============ */
-.marquee-strip{background:var(--gold-500);overflow:hidden;padding:13px 0;border-top:1px solid var(--gold-600);border-bottom:1px solid var(--gold-600)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite}
-.marquee-strip:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{color:var(--navy-950);font-weight:800;font-size:.95rem;letter-spacing:.06em;white-space:nowrap;padding:0 18px}
-.marquee-track .dia{color:var(--gold-700)}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ============ Reveal on scroll ============ */
+/* ============ Reveal on scroll (kept — sound system, do not rebuild) ============ */
 .reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
 
-/* ============ Rooms — magic card spotlight + border beam ============ */
+/* ============ Rooms ============ */
 .rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .room-card{position:relative;background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
 .room-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-.room-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(201,162,39,.16),transparent 55%)}
-.room-card:hover::before{opacity:1}
 .room-media{position:relative;aspect-ratio:16/10;overflow:hidden}
 .room-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .room-card:hover .room-media img{transform:scale(1.06)}
@@ -160,19 +135,142 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
 .room-media .price-chip{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--navy-900);font-weight:800;font-size:.95rem;padding:8px 13px;border-radius:12px;box-shadow:var(--shadow-md)}
 .room-media .price-chip small{display:block;font-size:.68rem;font-weight:700;color:var(--neutral-600);letter-spacing:.06em;text-transform:uppercase}
 .room-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.room-body h3{font-size:1.42rem}
+.room-body h3{font-size:1.625rem}
 .room-body p{color:var(--neutral-600);font-size:.98rem}
 .room-feats{display:flex;flex-wrap:wrap;gap:7px}
 .room-feats span{background:var(--navy-50);color:var(--navy-700);border:1px solid var(--navy-100);font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:999px}
 .room-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
-.room-foot .rate{font-family:var(--font-display);font-size:1.35rem;color:var(--navy-900);font-weight:700}
-.room-foot .rate small{font-family:var(--font-body);font-size:.78rem;color:var(--neutral-600);font-weight:700}
 .sample-tag{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warning-700);background:var(--warning-100);border-radius:6px;padding:3px 7px}
-/* border beam on the featured card */
-.beam{position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--beam-a,0deg),transparent 0%,transparent 72%,var(--gold-500) 84%,var(--gold-200) 90%,transparent 96%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:beamspin 4.5s linear infinite;pointer-events:none;z-index:3}
-@property --beam-a{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes beamspin{to{--beam-a:360deg}}
+.room-body .btn{margin-top:8px}
 .featured{border-color:var(--gold-300)}
+.included-line{margin-top:34px;text-align:center;color:var(--neutral-600);font-size:.98rem}
+.included-line b{color:var(--navy-900)}
+
+/* ============ Dining ============ */
+.dining-grid{display:grid;grid-template-columns:1fr 1.618fr;gap:48px;align-items:center}
+.dining-grid h2{font-size:clamp(1.9rem,4.5vw,2.625rem);margin:10px 0 14px}
+.dining-list{list-style:none;margin:22px 0 28px;display:grid;gap:14px}
+.dining-list li{position:relative;padding-left:30px;color:var(--navy-100)}
+.dining-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--gold-500);color:var(--navy-950);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.dining-list b{color:#fff}
+.dining-media{position:relative}
+.dining-main{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
+.dining-caption{position:absolute;left:16px;bottom:16px;background:rgba(7,13,36,.82);color:var(--gold-200);font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:999px}
+
+/* ============ The palace, in 3D — the dome, moved out of the hero ============ */
+.dome-section{background:var(--navy-950);color:#fff}
+.dome-grid{display:grid;grid-template-columns:1.618fr 1fr;gap:44px;align-items:center}
+.dome-grid h2{color:#fff;font-size:clamp(1.9rem,4.5vw,2.625rem);margin:10px 0 14px}
+.dome-grid p{color:var(--navy-100)}
+.dome-canvas{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,var(--navy-800) 0%,var(--navy-950) 70%);border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow-lg);min-height:380px}
+.dome-canvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:none}
+.dome-canvas canvas:active{cursor:grabbing}
+.dome-canvas .tag{position:absolute;left:16px;top:14px;z-index:3;background:rgba(7,13,36,.72);border:1px solid rgba(255,255,255,.22);color:var(--gold-200);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.dome-canvas .hint{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(0deg,rgba(7,13,36,.85),transparent);font-size:.88rem;color:var(--navy-100)}
+.dome-canvas .hint b{color:#fff}
+.dome-canvas .fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--navy-100);z-index:2}
+.dome-canvas .fallback .glyph{font-size:2.6rem}
+.dome-points{list-style:none;margin:22px 0 28px;display:grid;gap:13px}
+.dome-points li{position:relative;padding-left:26px;color:var(--navy-100)}
+.dome-points li::before{content:"\2726";position:absolute;left:0;top:0;color:var(--gold-400)}
+.dome-points b{color:#fff}
+
+/* ============ A day at the palace — hotel-specific, no borrowed trust blocks ============ */
+.day-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}
+.day-step{border-top:2px solid var(--gold-500);padding-top:18px}
+.day-step time{font-family:var(--font-display);font-size:1.625rem;color:var(--navy-900);font-weight:700}
+.day-step h3{font-size:1.25rem;margin:8px 0 6px}
+.day-step p{color:var(--neutral-600);font-size:.96rem}
+
+/* ============ Guest book — static quotes, no moving strip ============ */
+.guest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guest-card{background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.guest-card blockquote{font-family:var(--font-display);font-size:1.12rem;line-height:1.5;color:var(--navy-900);margin:10px 0 14px;flex:1}
+.guest-card figcaption{font-size:.9rem;color:var(--neutral-600)}
+.guest-card figcaption b{color:var(--navy-900)}
+.guest-cta{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.guest-cta h3{color:#fff;font-size:1.42rem;margin-bottom:8px}
+.guest-cta p{color:var(--navy-100);font-size:.96rem;margin-bottom:18px;flex:1}
+
+/* ============ Booking ============ */
+.book-card{background:linear-gradient(150deg,var(--navy-800),var(--navy-950) 70%);border-radius:var(--radius-lg);padding:44px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.book-card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;opacity:.5}
+.book-card>*{position:relative;z-index:1}
+.book-head{max-width:620px;margin-bottom:28px}
+.book-head h2{font-size:clamp(1.7rem,4.4vw,2.4rem);margin:10px 0 10px}
+#bookForm{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
+.field label{display:block;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300);margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--navy-300);background:#fff;color:var(--navy-900);font-family:inherit;font-size:1rem;font-weight:600}
+.field input:focus,.field select:focus{outline:3px solid var(--gold-500);outline-offset:1px;border-color:var(--gold-500)}
+#bookForm .btn{width:100%}
+.form-error{background:var(--error-100);color:var(--error-700);font-weight:700;border-radius:10px;padding:11px 14px;grid-column:1/-1}
+.estimate{margin-top:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px 20px;display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.estimate .est-label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300)}
+.estimate b{font-size:1.25rem}
+.estimate .est-note{width:100%;font-size:.92rem;color:var(--navy-100);margin:0}
+.estimate .est-note a{color:#fff;font-weight:800;text-decoration:underline}
+.book-assure{margin-top:18px;font-size:.88rem;color:var(--navy-200)}
+
+/* ============ Contact ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.618fr;gap:44px;align-items:stretch}
+.contact-list{list-style:none;margin-top:22px;display:grid;gap:14px}
+.contact-list li{background:#fff;border:1px solid var(--neutral-200);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow-sm)}
+.contact-list b{display:block;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-600);margin-bottom:2px}
+.contact-list a{font-weight:800;color:var(--navy-700)}
+.map-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;min-height:320px;background:repeating-linear-gradient(0deg,var(--navy-100) 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,var(--navy-100) 0 2px,transparent 2px 44px),var(--navy-50);border:1px solid var(--neutral-200);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-shadow:var(--shadow-sm)}
+.map-pin{font-size:2.6rem;color:var(--gold-600)}
+.map-label{font-size:1.05rem;color:var(--navy-900)}
+.map-note{font-size:.85rem;color:var(--neutral-600);margin-top:10px;max-width:320px}
+
+/* ============ Final CTA + footer ============ */
+.final-cta{background:linear-gradient(160deg,var(--navy-800),var(--navy-950));padding:78px 0}
+.final-cta h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+footer{background:var(--navy-950);color:var(--navy-200);padding:44px 0 120px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;align-items:start}
+.foot-note{font-size:.92rem;color:var(--navy-300);margin-top:10px}
+footer nav{display:flex;flex-direction:column;gap:9px}
+footer nav a{font-weight:600}
+footer nav a:hover{color:#fff}
+footer a{color:var(--gold-300)}
+
+/* ============ Sticky mobile CTA ============ */
+.mobile-cta{display:none}
+@media (max-width:900px){
+  .nav,.header-cta{display:none}
+  .nav-toggle{display:block}
+  .hero-bottom{grid-template-columns:1fr;gap:26px}
+  .hero-card{max-width:320px}
+  .hero-card img{height:150px}
+  .hero-inner{padding-top:110px}
+  .scroll-cue{padding-bottom:96px}
+  .rooms-grid{grid-template-columns:1fr}
+  .dining-grid{grid-template-columns:1fr;gap:34px}
+  .dome-grid{grid-template-columns:1fr;gap:34px}
+  .dome-canvas{min-height:300px}
+  .day-steps{grid-template-columns:repeat(2,1fr)}
+  .guest-grid{grid-template-columns:repeat(2,1fr)}
+  #bookForm{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .section{padding:55px 0}
+  .book-card{padding:30px 22px}
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(7,13,36,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.14);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .m-btn{flex:1;text-align:center;font-weight:800;padding:13px 10px;border-radius:12px;font-size:.98rem}
+  .m-call{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .m-book{background:var(--gold-500);color:var(--navy-950)}
+  body{padding-bottom:72px}
+  footer{padding-bottom:150px}
+}
+@media (max-width:560px){
+  #bookForm{grid-template-columns:1fr}
+  .day-steps{grid-template-columns:1fr}
+  .guest-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{flex:1}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
 </style>
 </head>
 <body>
@@ -185,11 +283,11 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
     <nav class="nav" aria-label="Main">
       <a href="#rooms">Rooms</a>
       <a href="#dining">Dining</a>
-      <a href="#amenities">Amenities</a>
-      <a href="#reviews">Reviews</a>
+      <a href="#day">A day here</a>
+      <a href="#reviews">Guest book</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-shimmer btn-sm header-cta" href="#book">Book a stay</a>
+    <a class="btn btn-gold btn-sm header-cta" href="#book">Book a stay</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -197,29 +295,29 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
     <a href="#rooms">Rooms</a>
     <a href="#dining">Dining</a>
-    <a href="#amenities">Amenities</a>
-    <a href="#reviews">Reviews</a>
+    <a href="#day">A day here</a>
+    <a href="#reviews">Guest book</a>
     <a href="#contact">Contact</a>
     <a href="#book"><b>Book a stay</b></a>
   </nav>
 </header>
 
 <main id="top">
-<!-- ================= HERO ================= -->
+<!-- ================= HERO — Winzy pattern: giant JANAKI behind the photo ================= -->
 <section class="hero" aria-label="Hotel Janaki Palace — welcome">
   <div class="hero-media"><img src="img/hero.jpg" alt="Hotel Janaki Palace glowing at dusk — palace-style facade, arched windows and garden lights" fetchpriority="high"></div>
-  <div class="hero-aurora" aria-hidden="true"></div>
+  <div class="hero-word" aria-hidden="true">JANAKI</div>
   <div class="hero-inner wrap">
-    <div class="hero-grid">
+    <div class="hero-bottom">
       <div>
-        <span class="hero-pill"><span class="dot" aria-hidden="true"></span> Janakpur &middot; 10 min walk to Janaki Mandir</span>
-        <h1>Sleep like <span class="grad-text">royalty</span> in the heart of Janakpur.</h1>
+        <span class="hero-chip"><span class="dot" aria-hidden="true"></span> Janakpur &middot; 10 min walk to Janaki Mandir</span>
+        <h1>Sleep like <em>royalty</em> in the heart of Janakpur.</h1>
         <p class="lede">A palace-style boutique stay with warm Nepali hospitality — quiet rooms, real home-style food and a front desk that never sleeps.</p>
         <div class="hero-ctas">
-          <a class="btn btn-shimmer" href="#book">Book your stay <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-gold" href="#book">Book your stay <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-ghost" href="#rooms">Explore rooms</a>
         </div>
-        <div class="trust-row">
+        <div class="hero-proof">
           <span class="stars" role="img" aria-label="Rated 4.6 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           <span><b>4.6 / 5</b> average guest rating</span>
           <span class="sep" aria-hidden="true"></span>
@@ -227,38 +325,14 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
           <span><b>2,400+ guests</b> hosted</span>
         </div>
       </div>
-      <div class="hero-3d" id="hero3d" aria-label="Interactive 3D model of the palace dome — drag to rotate">
-        <span class="tag">Live 3D &middot; drag to explore</span>
-        <div class="fallback" id="hero3dFallback">
-          <span class="glyph" aria-hidden="true">&#10022;</span>
-          <p><b>Palace dome — interactive 3D</b><br>Loading the 3D scene. If it does not appear, your connection blocked the 3D library.</p>
-        </div>
-        <div class="hint"><span><b>Golden dome</b> &middot; the palace, in 3D</span><span>Drag &middot; Scroll to zoom</span></div>
-      </div>
+      <a class="hero-card" href="#rooms" aria-label="The lobby — see the rooms">
+        <img src="img/lobby.jpg" alt="Hotel lobby — chandelier, marble floor and lounge seating" loading="lazy" width="1920" height="1280">
+        <span class="cap"><b>01 / 06</b> The lobby</span>
+      </a>
     </div>
   </div>
-  <div class="scroll-cue"><a href="#stats">Scroll <span class="chev" aria-hidden="true"></span></a></div>
+  <div class="scroll-cue" id="scrollCue"><a href="#rooms">Scroll <span class="chev" aria-hidden="true"></span></a></div>
 </section>
-
-<!-- ================= STATS ================= -->
-<section class="stats" id="stats" aria-label="Hotel at a glance">
-  <div class="wrap">
-    <div class="stats-grid">
-      <div class="stat"><b><span class="ticker" data-target="42" data-decimals="0">0</span></b><span>Comfortable rooms</span></div>
-      <div class="stat"><b><span class="ticker" data-target="4.6" data-decimals="1">0</span> / 5</b><span>Average guest rating</span></div>
-      <div class="stat"><b><span class="ticker" data-target="2400" data-decimals="0">0</span>+</b><span>Happy guests hosted</span></div>
-      <div class="stat"><b><span class="ticker" data-target="10" data-decimals="0">0</span> min</b><span>Walk to Janaki Mandir</span></div>
-    </div>
-    <p class="stats-note">Sample figures for this demo design — the hotel confirms its real numbers before publishing.</p>
-  </div>
-</section>
-
-<!-- ================= MARQUEE ================= -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>Free Wi-Fi</span><span class="dia">&#10022;</span><span>Restaurant &amp; rooftop</span><span class="dia">&#10022;</span><span>Free parking</span><span class="dia">&#10022;</span><span>24-hour front desk</span><span class="dia">&#10022;</span><span>Hot water, always</span><span class="dia">&#10022;</span><span>Family rooms</span><span class="dia">&#10022;</span><span>Airport pickup on request</span><span class="dia">&#10022;</span>
-  </div>
-</div>
 
 <!-- ================= ROOMS ================= -->
 <section class="section" id="rooms" aria-label="Rooms and rates">
@@ -269,7 +343,7 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
       <p>Every room has free Wi-Fi, hot water, a ceiling fan and air conditioning, and a window that actually opens to the city. Prices below are samples for this demo.</p>
     </div>
     <div class="rooms-grid">
-      <article class="room-card reveal" data-spotlight>
+      <article class="room-card reveal">
         <div class="room-media">
           <img src="img/room-deluxe.jpg" alt="Deluxe Room — king bed with white linen and gold cushions, carved wood headboard, mountain view" loading="lazy" width="1920" height="1280">
           <span class="badge">Most loved</span>
@@ -279,16 +353,12 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
           <h3>Deluxe Room</h3>
           <p>Our most-booked room. A calm king-bed room with a carved headboard, warm lamps and a big window over the rooftops.</p>
           <div class="room-feats"><span>King bed</span><span>Sleeps 2</span><span>City view</span><span>AC + fan</span></div>
-          <div class="room-foot">
-            <span class="rate">NPR 4,500 <small>/ night</small></span>
-            <span class="sample-tag">Sample</span>
-          </div>
-          <a class="btn btn-shimmer btn-sm" href="#book" data-room="Deluxe Room">Book Deluxe</a>
+          <div class="room-foot"><span class="sample-tag">Sample price</span></div>
+          <a class="btn btn-navy btn-sm" href="#book" data-room="Deluxe Room">Book Deluxe</a>
         </div>
       </article>
 
-      <article class="room-card featured reveal" data-spotlight>
-        <span class="beam" aria-hidden="true"></span>
+      <article class="room-card featured reveal">
         <div class="room-media">
           <img src="img/room-suite.jpg" alt="Suite — navy velvet lounge with gold cushions and a panoramic evening view of the city" loading="lazy" width="1920" height="1280">
           <span class="badge">Best experience</span>
@@ -298,15 +368,12 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
           <h3>Palace Suite</h3>
           <p>A separate lounge, a panoramic dusk view and space to actually relax. The room guests photograph the most.</p>
           <div class="room-feats"><span>King bed + lounge</span><span>Sleeps 3</span><span>Panoramic view</span><span>Mini bar</span></div>
-          <div class="room-foot">
-            <span class="rate">NPR 8,500 <small>/ night</small></span>
-            <span class="sample-tag">Sample</span>
-          </div>
+          <div class="room-foot"><span class="sample-tag">Sample price</span></div>
           <a class="btn btn-gold btn-sm" href="#book" data-room="Palace Suite">Book Suite</a>
         </div>
       </article>
 
-      <article class="room-card reveal" data-spotlight>
+      <article class="room-card reveal">
         <div class="room-media">
           <img src="img/room-family.jpg" alt="Family Room — king bed plus a single bed, warm lamps, mountain and temple view" loading="lazy" width="1920" height="1280">
           <span class="badge">Sleeps 4</span>
@@ -316,14 +383,12 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
           <h3>Family Room</h3>
           <p>Two beds, room for the kids and the luggage, and the same warm light. Made for families visiting Janaki Mandir.</p>
           <div class="room-feats"><span>King + single bed</span><span>Sleeps 4</span><span>Extra space</span><span>Family friendly</span></div>
-          <div class="room-foot">
-            <span class="rate">NPR 6,500 <small>/ night</small></span>
-            <span class="sample-tag">Sample</span>
-          </div>
-          <a class="btn btn-shimmer btn-sm" href="#book" data-room="Family Room">Book Family</a>
+          <div class="room-foot"><span class="sample-tag">Sample price</span></div>
+          <a class="btn btn-navy btn-sm" href="#book" data-room="Family Room">Book Family</a>
         </div>
       </article>
     </div>
+    <p class="included-line reveal"><b>Every stay includes:</b> free Wi-Fi &middot; free parking &middot; 24-hour front desk &middot; hot water, always &middot; breakfast 7&ndash;10 am</p>
   </div>
 </section>
 
@@ -344,66 +409,91 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
       </div>
       <div class="dining-media reveal">
         <img class="dining-main" src="img/dining.jpg" alt="Restaurant table — momo, dal and grilled fish under warm brass lights, temple rooftops outside" loading="lazy" width="1920" height="1280">
-        <img class="dining-small" src="img/lobby.jpg" alt="Hotel lobby — chandelier, marble floor and lounge seating" loading="lazy" width="1920" height="1280">
         <span class="dining-caption">Dinner from 6 pm &middot; Breakfast 7&ndash;10 am</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= AMENITIES BENTO ================= -->
-<section class="section" id="amenities" aria-label="Amenities">
+<!-- ================= THE PALACE, IN 3D ================= -->
+<section class="section dome-section" id="dome" aria-label="The palace dome in 3D">
+  <div class="wrap">
+    <div class="dome-grid">
+      <div class="dome-canvas reveal" id="dome3d" aria-label="Interactive 3D model of the palace dome — drag to rotate">
+        <span class="tag">Live 3D &middot; drag to explore</span>
+        <div class="fallback" id="dome3dFallback">
+          <span class="glyph" aria-hidden="true">&#10022;</span>
+          <p><b>Palace dome — interactive 3D</b><br>Loading the 3D scene. If it does not appear, your connection blocked the 3D library.</p>
+        </div>
+        <div class="hint"><span><b>Golden dome</b> &middot; the palace, in 3D</span><span>Drag &middot; Scroll to zoom</span></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow on-dark">The palace, in 3D</span>
+        <h2>The dome that gives the hotel its name.</h2>
+        <p>Our golden dome is the first thing you see coming down the road — and the last thing you photograph before you leave. Spin it here; then come and stand under the real one.</p>
+        <ul class="dome-points">
+          <li><b>Built like a palace</b> — arched windows, carved wood, marble underfoot.</li>
+          <li><b>Lit at dusk</b> — the whole facade glows gold as the temple lights come on.</li>
+          <li><b>Ten minutes on foot</b> — Janaki Mandir, the bus park and the main market.</li>
+        </ul>
+        <a class="btn btn-gold" href="#book">See it in person — book a stay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= A DAY AT THE PALACE ================= -->
+<section class="section" id="day" aria-label="A day at the palace">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Everything included</span>
-      <h2>Small things, done properly.</h2>
-      <p>No hidden charges, no surprises at checkout. The things guests actually ask for are already in the room.</p>
+      <span class="eyebrow">A day at the palace</span>
+      <h2>What a stay here actually feels like.</h2>
+      <p>Not a list of facilities — a day, hour by hour, the way our guests live it.</p>
     </div>
-    <div class="bento">
-      <article class="bento-cell bento-big reveal" data-spotlight>
-        <img src="img/dining.jpg" alt="Restaurant — warm brass lights and plated dishes" loading="lazy" width="1920" height="1280">
-        <div class="bento-text"><h3>Restaurant &amp; rooftop</h3><p>Mithila thali, momo and rooftop tables at dusk.</p></div>
+    <div class="day-steps">
+      <article class="day-step reveal">
+        <time>7:00 am</time>
+        <h3>Breakfast, slowly</h3>
+        <p>Hot tea, fresh bread and a thali-style breakfast in the restaurant — no rush, no buffet queue.</p>
       </article>
-      <article class="bento-cell reveal" data-spotlight>
-        <div class="bento-ico" aria-hidden="true">&#8623;</div>
-        <h3>Free Wi-Fi, everywhere</h3><p>Fast enough for video calls from every room.</p>
+      <article class="day-step reveal">
+        <time>10:00 am</time>
+        <h3>The temple walk</h3>
+        <p>Ten minutes on foot to Janaki Mandir. The front desk tells you the quiet time to go, and the way back through the market.</p>
       </article>
-      <article class="bento-cell reveal" data-spotlight>
-        <div class="bento-ico" aria-hidden="true">&#10003;</div>
-        <h3>24-hour front desk</h3><p>Arrive late, leave early — someone is always there.</p>
+      <article class="day-step reveal">
+        <time>3:30 pm</time>
+        <h3>Rest, properly</h3>
+        <p>Back in a cool, quiet room. A nap, a shower with real hot water, and tea brought to the door if you ask.</p>
       </article>
-      <article class="bento-cell bento-wide reveal" data-spotlight>
-        <img src="img/lobby.jpg" alt="Lobby — chandelier and marble floor" loading="lazy" width="1920" height="1280">
-        <div class="bento-text"><h3>A lobby to sit in</h3><p>Marble, chandeliers and quiet corners — not a corridor with a desk.</p></div>
-      </article>
-      <article class="bento-cell reveal" data-spotlight>
-        <div class="bento-ico" aria-hidden="true">P</div>
-        <h3>Free parking</h3><p>Safe, gated parking for cars and bikes.</p>
-      </article>
-      <article class="bento-cell reveal" data-spotlight>
-        <div class="bento-ico" aria-hidden="true">&#9832;</div>
-        <h3>Hot water, always</h3><p>Morning or midnight, the shower is hot.</p>
+      <article class="day-step reveal">
+        <time>6:30 pm</time>
+        <h3>Rooftop at dusk</h3>
+        <p>Candles, a breeze and momo on the rooftop as the city lights up below. The table guests remember most.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= TESTIMONIALS ================= -->
-<section class="section" id="reviews" aria-label="Guest reviews" style="background:var(--neutral-100)">
+<!-- ================= GUEST BOOK ================= -->
+<section class="section" id="reviews" aria-label="Guest book" style="background:var(--neutral-100)">
   <div class="wrap">
     <div class="section-head center reveal">
-      <span class="eyebrow">Guest reviews</span>
+      <span class="eyebrow">Guest book</span>
       <h2>Guests keep the receipts.</h2>
-      <p>What people say after they stay. Reviews below are samples written for this demo.</p>
+      <p>What people write after they stay. Reviews below are samples written for this demo.</p>
     </div>
-  </div>
-  <div class="t-marquee" aria-label="Guest testimonial marquee">
-    <div class="t-track" id="tTrack">
-      <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Clean room, hot water, and the staff remembered our names. We came for Janaki Mandir and stayed an extra night.&rdquo;</blockquote><figcaption><b>Ramesh K.</b> &middot; Kathmandu</figcaption></figure>
-      <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The thali alone is worth the stay. Quiet at night, and the rooftop at dusk is beautiful.&rdquo;</blockquote><figcaption><b>Sunita S.</b> &middot; Birgunj</figcaption></figure>
-      <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Booked the Family Room for four of us. Spacious, honest price, and the front desk sorted our temple visit.&rdquo;</blockquote><figcaption><b>Anil &amp; Priya</b> &middot; Pokhara</figcaption></figure>
-      <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Best sleep I had on the whole Terai trip. The bed, the quiet, the morning light — everything felt considered.&rdquo;</blockquote><figcaption><b>David M.</b> &middot; United Kingdom</figcaption></figure>
-      <figure class="t-card"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Arrived at 1 am after a late bus. The desk was open, the room was ready, and there was hot tea. That is service.&rdquo;</blockquote><figcaption><b>Sarita J.</b> &middot; Janakpur</figcaption></figure>
+    <div class="guest-grid">
+      <figure class="guest-card reveal"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Clean room, hot water, and the staff remembered our names. We came for Janaki Mandir and stayed an extra night.&rdquo;</blockquote><figcaption><b>Ramesh K.</b> &middot; Kathmandu</figcaption></figure>
+      <figure class="guest-card reveal"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;The thali alone is worth the stay. Quiet at night, and the rooftop at dusk is beautiful.&rdquo;</blockquote><figcaption><b>Sunita S.</b> &middot; Birgunj</figcaption></figure>
+      <figure class="guest-card reveal"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Booked the Family Room for four of us. Spacious, honest price, and the front desk sorted our temple visit.&rdquo;</blockquote><figcaption><b>Anil &amp; Priya</b> &middot; Pokhara</figcaption></figure>
+      <figure class="guest-card reveal"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Best sleep I had on the whole Terai trip. The bed, the quiet, the morning light — everything felt considered.&rdquo;</blockquote><figcaption><b>David M.</b> &middot; United Kingdom</figcaption></figure>
+      <figure class="guest-card reveal"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Arrived at 1 am after a late bus. The desk was open, the room was ready, and there was hot tea. That is service.&rdquo;</blockquote><figcaption><b>Sarita J.</b> &middot; Janakpur</figcaption></figure>
+      <article class="guest-card guest-cta reveal">
+        <h3>Your stay could be next.</h3>
+        <p>Check a date below and see your price in seconds — or just call, the front desk is awake.</p>
+        <a class="btn btn-gold" href="#book">Book your stay</a>
+      </article>
     </div>
   </div>
 </section>
@@ -502,7 +592,7 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
       <p class="foot-note">A palace-style boutique hotel in Janakpur, near Janaki Mandir. Demo website — prices, reviews and figures are samples.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="#rooms">Rooms</a><a href="#dining">Dining</a><a href="#amenities">Amenities</a><a href="#reviews">Reviews</a><a href="#book">Book</a><a href="#contact">Contact</a>
+      <a href="#rooms">Rooms</a><a href="#dining">Dining</a><a href="#day">A day here</a><a href="#reviews">Guest book</a><a href="#book">Book</a><a href="#contact">Contact</a>
     </nav>
     <p class="foot-note">Phone <a href="tel:98XXXXXXXX">98XXXXXXXX</a> &middot; Janakpur, Nepal</p>
   </div>
@@ -522,10 +612,21 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
   "use strict";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Header: glass on scroll */
+  /* Header: shadow on scroll */
   var header = document.getElementById("siteHeader");
   var onScroll = function(){ header.classList.toggle("scrolled", window.scrollY > 30); };
   window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* Scroll cue: fade out within the first 25% of the hero scroll */
+  var cue = document.getElementById("scrollCue");
+  var hero = document.querySelector(".hero");
+  function fadeCue(){
+    var h = hero.offsetHeight;
+    var p = Math.min(window.scrollY / (h * 0.25), 1);
+    cue.style.opacity = String(1 - p);
+    cue.style.pointerEvents = p >= 1 ? "none" : "";
+  }
+  window.addEventListener("scroll", fadeCue, {passive:true}); fadeCue();
 
   /* Mobile nav */
   var toggle = document.getElementById("navToggle"), mnav = document.getElementById("mobileNav");
@@ -535,7 +636,7 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
   });
   mnav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ mnav.classList.remove("open"); toggle.setAttribute("aria-expanded","false"); }); });
 
-  /* Scroll reveal */
+  /* Scroll reveal (kept as-is — sound system) */
   var revealEls = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach(function(el){ el.classList.add("in"); });
@@ -545,45 +646,6 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
     }, {threshold:.12});
     revealEls.forEach(function(el){ io.observe(el); });
   }
-
-  /* Number tickers */
-  var tickers = document.querySelectorAll(".ticker");
-  function animateTicker(el){
-    var target = parseFloat(el.getAttribute("data-target"));
-    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    if (reduceMotion) { el.textContent = target.toLocaleString("en-IN", {minimumFractionDigits:decimals, maximumFractionDigits:decimals}); return; }
-    var start = null, dur = 1600;
-    function step(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var val = target * eased;
-      el.textContent = val.toLocaleString("en-IN", {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  if ("IntersectionObserver" in window) {
-    var tio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { animateTicker(e.target); tio.unobserve(e.target); } });
-    }, {threshold:.5});
-    tickers.forEach(function(el){ tio.observe(el); });
-  } else { tickers.forEach(animateTicker); }
-
-  /* Marquee: duplicate the strip content for a seamless loop */
-  var mt = document.getElementById("marqueeTrack");
-  if (mt) { mt.innerHTML += mt.innerHTML; }
-  var tt = document.getElementById("tTrack");
-  if (tt) { tt.innerHTML += tt.innerHTML; }
-
-  /* Magic-card spotlight: follow the pointer */
-  document.querySelectorAll("[data-spotlight]").forEach(function(card){
-    card.addEventListener("pointermove", function(ev){
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
-      card.style.setProperty("--my", (ev.clientY - r.top) + "px");
-    });
-  });
 
   /* Room buttons pre-select the room in the booking form */
   document.querySelectorAll("[data-room]").forEach(function(btn){
@@ -624,8 +686,8 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
   });
 
   /* ============ THREE.JS — golden palace dome (real interactive 3D) ============ */
-  var container = document.getElementById("hero3d");
-  var fallback = document.getElementById("hero3dFallback");
+  var container = document.getElementById("dome3d");
+  var fallback = document.getElementById("dome3dFallback");
   function showFallback(msg){
     if (fallback) { fallback.querySelector("p").innerHTML = "<b>Palace dome — interactive 3D</b><br>" + msg; fallback.style.display = "flex"; }
   }
@@ -742,116 +804,5 @@ h1,h2,h3{font-family:var(--font-display);color:var(--navy-900);line-height:1.12;
   }
 })();
 </script>
-<style>
-/* ============ Dining ============ */
-.dining-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.dining-grid h2{font-size:clamp(1.9rem,5vw,2.8rem);margin:10px 0 14px}
-.dining-list{list-style:none;margin:22px 0 28px;display:grid;gap:14px}
-.dining-list li{position:relative;padding-left:30px;color:var(--navy-100)}
-.dining-list li::before{content:"\2713";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--gold-500);color:var(--navy-950);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
-.dining-list b{color:#fff}
-.dining-media{position:relative}
-.dining-main{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
-.dining-small{position:absolute;width:46%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);border:4px solid var(--navy-950);right:-8px;bottom:-34px;box-shadow:var(--shadow-lg)}
-.dining-caption{position:absolute;left:16px;bottom:16px;background:rgba(7,13,36,.82);color:var(--gold-200);font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:999px}
-/* ============ Bento grid ============ */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:18px}
-.bento-cell{position:relative;background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius);overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s}
-.bento-cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.bento-cell::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(201,162,39,.14),transparent 55%)}
-.bento-cell:hover::before{opacity:1}
-.bento-cell h3{font-size:1.22rem;margin-bottom:4px;position:relative;z-index:3}
-.bento-cell p{color:var(--neutral-600);font-size:.94rem;position:relative;z-index:3}
-.bento-big{grid-column:span 2;grid-row:span 2;padding:0}
-.bento-big img,.bento-wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bento-big .bento-text,.bento-wide .bento-text{position:relative;z-index:2;margin-top:auto;background:linear-gradient(0deg,rgba(7,13,36,.88),transparent);padding:56px 20px 18px;color:#fff}
-.bento-big .bento-text h3,.bento-wide .bento-text h3{color:#fff}
-.bento-big .bento-text p,.bento-wide .bento-text p{color:var(--navy-100)}
-.bento-wide{grid-column:span 2;padding:0}
-.bento-ico{width:46px;height:46px;border-radius:13px;background:var(--navy-50);border:1px solid var(--navy-100);color:var(--navy-700);font-size:1.25rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:auto}
-/* ============ Testimonials marquee ============ */
-.t-marquee{overflow:hidden;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.t-track{display:flex;gap:18px;width:max-content;animation:marquee 46s linear infinite;padding:4px}
-.t-marquee:hover .t-track{animation-play-state:paused}
-.t-card{width:340px;flex:0 0 auto;background:#fff;border:1px solid var(--neutral-200);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
-.t-card blockquote{font-family:var(--font-display);font-size:1.08rem;line-height:1.45;color:var(--navy-900);margin:10px 0 14px}
-.t-card figcaption{font-size:.9rem;color:var(--neutral-600)}
-.t-card figcaption b{color:var(--navy-900)}
-/* ============ Booking ============ */
-.book-card{background:linear-gradient(150deg,var(--navy-800),var(--navy-950) 70%);border-radius:var(--radius-lg);padding:44px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.book-card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;opacity:.5}
-.book-card>*{position:relative;z-index:1}
-.book-head{max-width:620px;margin-bottom:28px}
-.book-head h2{font-size:clamp(1.7rem,4.4vw,2.4rem);margin:10px 0 10px}
-#bookForm{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
-.field label{display:block;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300);margin-bottom:7px}
-.field input,.field select{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--navy-300);background:#fff;color:var(--navy-900);font-family:inherit;font-size:1rem;font-weight:600}
-.field input:focus,.field select:focus{outline:3px solid var(--gold-500);outline-offset:1px;border-color:var(--gold-500)}
-#bookForm .btn{width:100%}
-.form-error{background:var(--error-100);color:var(--error-700);font-weight:700;border-radius:10px;padding:11px 14px;grid-column:1/-1}
-.estimate{margin-top:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px 20px;display:flex;gap:28px;flex-wrap:wrap;align-items:center}
-.estimate .est-label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-300)}
-.estimate b{font-size:1.25rem}
-.estimate .est-note{width:100%;font-size:.92rem;color:var(--navy-100);margin:0}
-.estimate .est-note a{color:#fff;font-weight:800;text-decoration:underline}
-.book-assure{margin-top:18px;font-size:.88rem;color:var(--navy-200)}
-/* ============ Contact ============ */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:stretch}
-.contact-list{list-style:none;margin-top:22px;display:grid;gap:14px}
-.contact-list li{background:#fff;border:1px solid var(--neutral-200);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow-sm)}
-.contact-list b{display:block;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-600);margin-bottom:2px}
-.contact-list a{font-weight:800;color:var(--navy-700)}
-.map-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;min-height:320px;background:repeating-linear-gradient(0deg,var(--navy-100) 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,var(--navy-100) 0 2px,transparent 2px 44px),var(--navy-50);border:1px solid var(--neutral-200);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-shadow:var(--shadow-sm)}
-.map-pin{font-size:2.6rem;color:var(--gold-600)}
-.map-label{font-size:1.05rem;color:var(--navy-900)}
-.map-note{font-size:.85rem;color:var(--neutral-600);margin-top:10px;max-width:320px}
-/* ============ Final CTA + footer ============ */
-.final-cta{background:linear-gradient(160deg,var(--navy-800),var(--navy-950));padding:78px 0}
-.final-cta h2{font-size:clamp(1.9rem,5vw,2.8rem)}
-footer{background:var(--navy-950);color:var(--navy-200);padding:44px 0 120px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;align-items:start}
-.foot-note{font-size:.92rem;color:var(--navy-300);margin-top:10px}
-footer nav{display:flex;flex-direction:column;gap:9px}
-footer nav a{font-weight:600}
-footer nav a:hover{color:#fff}
-footer a{color:var(--gold-300)}
-/* ============ Sticky mobile CTA ============ */
-.mobile-cta{display:none}
-@media (max-width:900px){
-  .nav,.header-cta{display:none}
-  .nav-toggle{display:block}
-  .hero-grid{grid-template-columns:1fr;gap:30px}
-  .hero-3d{min-height:300px}
-  .stats-grid{grid-template-columns:repeat(2,1fr);gap:26px 12px}
-  .rooms-grid{grid-template-columns:1fr}
-  .dining-grid{grid-template-columns:1fr;gap:56px}
-  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
-  .bento-big{grid-column:span 2}
-  .bento-wide{grid-column:span 2}
-  #bookForm{grid-template-columns:repeat(2,1fr)}
-  .contact-grid{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .section{padding:60px 0}
-  .book-card{padding:30px 22px}
-  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(7,13,36,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.14);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
-  .m-btn{flex:1;text-align:center;font-weight:800;padding:13px 10px;border-radius:12px;font-size:.98rem}
-  .m-call{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
-  .m-book{background:linear-gradient(120deg,var(--gold-600),var(--gold-500));color:#fff}
-  body{padding-bottom:72px}
-  footer{padding-bottom:150px}
-}
-@media (max-width:560px){
-  #bookForm{grid-template-columns:1fr}
-  .bento{grid-template-columns:1fr;grid-auto-rows:180px}
-  .bento-big,.bento-wide{grid-column:span 1}
-  .t-card{width:288px}
-  .hero-ctas .btn{flex:1}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none;filter:none}
-  .marquee-track,.t-track{animation:none}
-}
-</style>
 </body>
 </html>
